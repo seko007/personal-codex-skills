@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立レビュー"
+  short_description: "成果物を別の視点で点検し、根拠と修正後の再確認結果を整理する"
+  default_prompt: "$independent-review を使って、成果物を別の視点で点検し、根拠と修正後の再確認結果を整理する作業をお願いします。"

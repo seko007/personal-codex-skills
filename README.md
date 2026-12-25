@@ -28,15 +28,19 @@
 | [markdown-document-governance](skills/markdown-document-governance/SKILL.md) | 現在仕様、変更計画、履歴の配置・整理 |
 | [context-handoff](skills/context-handoff/SKILL.md) | 作業フェーズの境界で必要最小限の引継ぎ |
 | [codex-estimate](skills/codex-estimate/SKILL.md) | Codex利用を前提に人の実働と経過時間を見積もる |
-| [backlog-timeline](skills/backlog-timeline/SKILL.md) | 課題コメントを時系列で照合し、訂正と未決を整理 |
+| [backlog-timeline](skills/backlog-timeline/SKILL.md) | 関連課題・Slack・Gitを機能別に照合し、訂正と未決を整理 |
 | [private-research](skills/private-research/SKILL.md) | 個人の調査資料をGit管理外に整理 |
 | [sdd-workflow](skills/sdd-workflow/SKILL.md) | 受入条件の確認から検証・履歴化までを段階別に進める |
+| [independent-review](skills/independent-review/SKILL.md) | 成果物の独立レビューと修正後の再確認 |
+| [tool-selection](skills/tool-selection/SKILL.md) | 目的、費用、情報の扱いからツールとスキルを選定 |
 
 ## SDDとAI駆動開発
 
 [実践ガイド](guides/sdd-ai/README.md)では、予約取消を例に、要望を受入条件とテストに落とし込む流れを紹介します。[OpenSpecの使い方](guides/sdd-ai/openspec.md)と[スキルの導入・動作確認](guides/sdd-ai/skills-guide.md)も参照できます。
 
 見積もりの前提をチームの慣習に合わせたい場合は `$software-effort-estimation`、普段からCodexを使う場合は `$codex-estimate` を指定します。
+
+まずは[よくある失敗と改善例](guides/ai-development-lessons.md)から、困っていることを一つ選びます。毎回の依頼に共通する好みは[個人設定の雛形](templates/personal-agents.md)、繰り返す不具合は[ハーネスと回帰防止](guides/regression-prevention.md)を参照してください。
 
 ## 利用方法
 

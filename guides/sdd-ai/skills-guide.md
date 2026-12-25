@@ -14,6 +14,8 @@
 | [工数見積もり](../../skills/codex-estimate/SKILL.md) | `$codex-estimate 合意済みの変更についてレビュー完了までの工数を出して` |
 | [個人資料整理](../../skills/private-research/SKILL.md) | `$private-research 受領CSVと調査結果を個人用に整理して。共有Docsは変更しないで` |
 | [仕様駆動開発](../../skills/sdd-workflow/SKILL.md) | `$sdd-workflow 取消期限の変更案と境界例を作って。今回は仕様の確認まで` |
+| [独立レビュー](../../skills/independent-review/SKILL.md) | `$independent-review 取消仕様を権限と期限の観点で点検し、実際の確認方法も示して` |
+| [ツール選定](../../skills/tool-selection/SKILL.md) | `$tool-selection 操作手順を新人に説明する方法を比較して。外部送信は不可` |
 
 ### 普段の依頼をまとめる例
 

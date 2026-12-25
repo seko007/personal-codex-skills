@@ -1,0 +1,4 @@
+interface:
+  display_name: "ツールとスキルの選定"
+  short_description: "目的と制約に合う手元の道具やスキルを比較し、選定理由を示す"
+  default_prompt: "$tool-selection を使って、目的と制約に合う手元の道具やスキルを比較し、選定理由を示す作業をお願いします。"
