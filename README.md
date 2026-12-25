@@ -1,69 +1,94 @@
-# Personal Engineering Skills
+# Personal Codex Skills
 
-調査、実装、レビュー、見積もり、文書整理で使う個人用スキル集です。特定の業務、会社、フレームワーク、開発環境に依存する規則を取り除き、利用先のプロジェクト規約に合わせて使える形にしています。
+Codexに何度も伝えていた開発の手順を、必要なときに呼び出せる**15種類のスキル**にまとめました。日本語で使える依頼例、仕様駆動開発（SDD）の実践ガイド、個人設定のサンプルも収録しています。
 
-初めて使う場合は[個人設定の導入手順](guides/setup.md)から、[記入済みの共通設定](config/AGENTS.md)を一項目ずつ試せます。
+[まず試す](#まず試す) · [目的別スキル一覧](#目的別スキル一覧) · [開発ガイド](#開発ガイド) · [個人設定とチーム設定](#個人設定とチーム設定)
 
-## 構成
+## まず試す
 
-| 配置 | 役割 |
+「課題の最後に書かれた要望は、もう決定事項なのか？」を架空の例で確かめてみます。外部サービスへの接続や設定変更は不要です。
+
+このリポジトリを取得してCodexで開き、次の文章を貼り付けます。
+
+```text
+skills/backlog-timeline/SKILL.md の手順で、次のメモだけを整理してください。
+外部検索やファイルの変更は不要です。
+
+水曜　担当者「代理での取消もできるようにしたい」
+月曜　責任者「予約の取消は本人のみで承認します」
+火曜　開発者「取消ボタンの文言を修正しました」
+
+今の決定事項、提案、実装について確認できないことを分けてください。
+```
+
+**確認ポイント**　承認済みなのは「本人のみ」です。水曜の発言は提案で、火曜の文言修正だけでは実際の権限判定まで確認できません。
+
+### 継続して使うには
+
+1. 使いたいスキルのフォルダを一つ選びます。例は [skills/backlog-timeline/](skills/backlog-timeline/) です。
+2. 同名の設定がないことを確認し、フォルダごと個人用の `$HOME/.agents/skills/` にコピーします。`agents/` や同梱の `references/` も残します。
+3. Codexのスキル一覧で確認し、`$backlog-timeline この課題で後から訂正された条件を整理して` のように依頼します。
+
+[導入方法と動作確認の例](guides/sdd-ai/skills-guide.md)も参照してください。実際の課題や会話を調べる際は、アクセスできる資料と許可された接続先の範囲で使います。
+
+## 目的別スキル一覧
+
+### 調査・見積もり
+
+| やりたいこと | スキル |
 | --- | --- |
-| `skills/` | 実際に呼び出すスキル。各フォルダを単独でコピーできる |
-| `skills/*/references/` | そのスキルが必要に応じて読む補助資料。同じフォルダで配布する |
-| `templates/` | プロジェクトに合わせて編集してから採用する雛形 |
-| `guides/` | 人が構成や運用を理解するための説明 |
-| `scripts/validate_package.py` | 構成、内部リンク、名前、混入禁止情報の簡易検査 |
+| 要望から影響範囲と判断が必要な点を洗い出す | [task-analysis](skills/task-analysis/SKILL.md) |
+| Backlog・Slack・Gitを横断して仕様変更の経緯を追う | [backlog-timeline](skills/backlog-timeline/SKILL.md) |
+| 目的、費用、情報の扱いから道具を選ぶ | [tool-selection](skills/tool-selection/SKILL.md) |
+| Codexを使う前提で人の実働と待ち時間を分ける | [codex-estimate](skills/codex-estimate/SKILL.md) |
+| チームの見積もり基準に沿って複数の仕様案を比較する | [software-effort-estimation](skills/software-effort-estimation/SKILL.md) |
 
-スキルからパッケージ直下の共有資料を必須参照させていません。一つだけインストールしても参照先が欠けない構成です。
+### 設計・実装・レビュー
 
-## スキル一覧
-
-| スキル | 用途 |
+| やりたいこと | スキル |
 | --- | --- |
-| [bug-triage](skills/bug-triage/SKILL.md) | 期待値、再現条件、原因、修正案の整理 |
-| [code-review](skills/code-review/SKILL.md) | 差分と要件を照合し、具体的な不具合・回帰を指摘 |
-| [backend-implementation](skills/backend-implementation/SKILL.md) | API、保存、整合性、副作用を含む実装 |
-| [task-analysis](skills/task-analysis/SKILL.md) | 要件調査、影響範囲、意思決定の整理 |
-| [pre-implementation-matrix](skills/pre-implementation-matrix/SKILL.md) | 実装・回帰・移行・復旧の対応表 |
-| [software-effort-estimation](skills/software-effort-estimation/SKILL.md) | 前提と仕様パターンに基づく工数見積もり |
-| [issue-commit-message](skills/issue-commit-message/SKILL.md) | 差分に基づく課題付きコミットメッセージ |
-| [markdown-document-governance](skills/markdown-document-governance/SKILL.md) | 現在仕様、変更計画、履歴の配置・整理 |
-| [context-handoff](skills/context-handoff/SKILL.md) | 作業フェーズの境界で必要最小限の引継ぎ |
-| [codex-estimate](skills/codex-estimate/SKILL.md) | Codex利用を前提に人の実働と経過時間を見積もる |
-| [backlog-timeline](skills/backlog-timeline/SKILL.md) | 関連課題・Slack・Gitを機能別に照合し、訂正と未決を整理 |
-| [private-research](skills/private-research/SKILL.md) | 個人の調査資料をGit管理外に整理 |
-| [sdd-workflow](skills/sdd-workflow/SKILL.md) | 受入条件の確認から検証・履歴化までを段階別に進める |
-| [independent-review](skills/independent-review/SKILL.md) | 成果物の独立レビューと修正後の再確認 |
-| [tool-selection](skills/tool-selection/SKILL.md) | 目的、費用、情報の扱いからツールとスキルを選定 |
+| 仕様の合意から実装、検証、現在仕様への反映まで段階別に進める | [sdd-workflow](skills/sdd-workflow/SKILL.md) |
+| 実装前にテスト、移行、復旧の対応表を作る | [pre-implementation-matrix](skills/pre-implementation-matrix/SKILL.md) |
+| APIやデータ保存の整合性、副作用を考慮して実装する | [backend-implementation](skills/backend-implementation/SKILL.md) |
+| 不具合の再現条件、原因、修正案を整理する | [bug-triage](skills/bug-triage/SKILL.md) |
+| コード差分を要件と照合し、既存機能への影響を調べる | [code-review](skills/code-review/SKILL.md) |
+| 設計書や実装を別の視点から点検し、修正後に再確認する | [independent-review](skills/independent-review/SKILL.md) |
 
-## SDDとAI駆動開発
+### 記録・引き継ぎ
 
-[実践ガイド](guides/sdd-ai/README.md)では、予約取消を例に、要望を受入条件とテストに落とし込む流れを紹介します。[OpenSpecの使い方](guides/sdd-ai/openspec.md)と[スキルの導入・動作確認](guides/sdd-ai/skills-guide.md)も参照できます。
+| やりたいこと | スキル |
+| --- | --- |
+| CSV原本や個人の調査メモをGit管理外で整理する | [private-research](skills/private-research/SKILL.md) |
+| 現在仕様、変更計画、過去の記録の置き場を整理する | [markdown-document-governance](skills/markdown-document-governance/SKILL.md) |
+| 変更内容に合った課題番号付きコミットメッセージを作る | [issue-commit-message](skills/issue-commit-message/SKILL.md) |
+| 次の担当者や新しいチャットに必要な情報を引き継ぐ | [context-handoff](skills/context-handoff/SKILL.md) |
 
-見積もりの前提をチームの慣習に合わせたい場合は `$software-effort-estimation`、普段からCodexを使う場合は `$codex-estimate` を指定します。
+## 開発ガイド
 
-まずは[よくある失敗と改善例](guides/ai-development-lessons.md)から、困っていることを一つ選びます。毎回の依頼に共通する好みは[個人設定の雛形](templates/personal-agents.md)、繰り返す不具合は[ハーネスと回帰防止](guides/regression-prevention.md)を参照してください。
+**「予約を前日まで取り消せるようにしたい」**。前日とは開始の24時間前でしょうか。それとも前日の深夜まででしょうか。[予約取消の記入例](guides/sdd-ai/example.md)では、こうした曖昧さを見つけ、受入条件とテストに落とし込む流れを紹介します。
 
-## 利用方法
+| 目的 | 読むもの |
+| --- | --- |
+| 仕様駆動開発を始める | [SDDとAI駆動開発の実践ガイド](guides/sdd-ai/README.md) · [チームでの運用](guides/spec-driven-development.md) |
+| 変更案を書いて試す | [OpenSpecの使い方](guides/sdd-ai/openspec.md) · [ひな形集](guides/sdd-ai/templates.md) · [AIへの依頼文](guides/sdd-ai/prompts.md) |
+| 何度も同じ指示を出す手間を減らす | [よくある失敗と改善例](guides/ai-development-lessons.md) |
+| 修正で既存機能が壊れるのを防ぐ | [ハーネスと回帰防止](guides/regression-prevention.md) |
 
-必要なスキルのフォルダを、利用するCodex環境のスキル配置先へフォルダごとコピーします。例えば `skills/bug-triage/` を配置し、`$bug-triage` を指定して調査を依頼できます。`references/` と `agents/` も一緒にコピーしてください。設定された配置先は利用環境で確認してください。
+## 個人設定とチーム設定
 
-[AGENTS.md.template](templates/AGENTS.md.template) は新規プロジェクト用の雛形です。利用先の既存 `AGENTS.md` と照合し、必要な項目を採用します。このファイルを置くだけではプロジェクト指示書として有効になりません。
+- **自分用**　[導入手順](guides/setup.md)を読み、[記入済みの共通設定](config/AGENTS.md)か[短い雛形](templates/personal-agents.md)から必要な項目を選びます。
+- **チーム用**　[プロジェクト向け雛形](templates/AGENTS.md.template)を既存の規約と照合し、合意した内容だけを取り込みます。
 
-[SDD運用ガイド](guides/spec-driven-development.md) と変更文書の雛形は、仕様の確認・計画・実装を分けたいプロジェクトで任意に採用します。既存の運用を一律に置き換えません。
+このリポジトリを取得しただけでは、個人の設定やスキルはインストールされません。
 
-## 検査
+## 保守と検査
 
-パッケージのルートで実行します。
+変更後はリポジトリのルートで次を実行します。
 
 ```sh
 python3 scripts/validate_package.py
 ```
 
-この検査は実環境でのスキル動作や公開権限を保証するものではありません。採用後は、実際の依頼に対する動作を確認して改善してください。
+スキルの構成、名前、内部リンク、一部のローカル固有情報の混入を検査します。実際の回答や公開してよい内容かどうかは別途確認してください。
 
-## 配布範囲
-
-このディレクトリを独立したGitリポジトリの内容として扱えます。元資料、バックアップ、システム付属スキル、キャッシュ、個別課題の資料は含めません。ライセンスは未設定です。再配布条件は、所有者が公開時に決めてください。
-
-抽出・変更方針は [再利用と保守](guides/reuse-and-maintenance.md) を参照してください。
+[再利用と保守の方針](guides/reuse-and-maintenance.md) · ライセンスは未設定です。
