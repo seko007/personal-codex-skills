@@ -1,0 +1,4 @@
+interface:
+  display_name: "個人調査資料の整理"
+  short_description: "調査メモと原本を共有文書から分離し、Git管理外で課題別に整理する"
+  default_prompt: "$private-research を使って、調査メモと原本を共有文書から分離し、Git管理外で課題別に整理する作業をお願いします。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "仕様駆動開発の進行"
+  short_description: "仕様案の整理から実装、検証、現在仕様の反映までを段階別に進める"
+  default_prompt: "$sdd-workflow を使って、仕様案の整理から実装、検証、現在仕様の反映までを段階別に進める作業をお願いします。"

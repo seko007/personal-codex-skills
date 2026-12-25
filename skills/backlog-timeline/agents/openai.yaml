@@ -1,0 +1,4 @@
+interface:
+  display_name: "Backlogの経緯確認"
+  short_description: "課題本文と全コメントを時系列で照合し、決定の変更と未決を示す"
+  default_prompt: "$backlog-timeline を使って、課題本文と全コメントを時系列で照合し、決定の変更と未決を示す作業をお願いします。"

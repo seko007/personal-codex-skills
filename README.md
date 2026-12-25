@@ -27,6 +27,16 @@
 | [issue-commit-message](skills/issue-commit-message/SKILL.md) | 差分に基づく課題付きコミットメッセージ |
 | [markdown-document-governance](skills/markdown-document-governance/SKILL.md) | 現在仕様、変更計画、履歴の配置・整理 |
 | [context-handoff](skills/context-handoff/SKILL.md) | 作業フェーズの境界で必要最小限の引継ぎ |
+| [codex-estimate](skills/codex-estimate/SKILL.md) | Codex利用を前提に人の実働と経過時間を見積もる |
+| [backlog-timeline](skills/backlog-timeline/SKILL.md) | 課題コメントを時系列で照合し、訂正と未決を整理 |
+| [private-research](skills/private-research/SKILL.md) | 個人の調査資料をGit管理外に整理 |
+| [sdd-workflow](skills/sdd-workflow/SKILL.md) | 受入条件の確認から検証・履歴化までを段階別に進める |
+
+## SDDとAI駆動開発
+
+[実践ガイド](guides/sdd-ai/README.md)では、予約取消を例に、要望を受入条件とテストに落とし込む流れを紹介します。[OpenSpecの使い方](guides/sdd-ai/openspec.md)と[スキルの導入・動作確認](guides/sdd-ai/skills-guide.md)も参照できます。
+
+見積もりの前提をチームの慣習に合わせたい場合は `$software-effort-estimation`、普段からCodexを使う場合は `$codex-estimate` を指定します。
 
 ## 利用方法
 

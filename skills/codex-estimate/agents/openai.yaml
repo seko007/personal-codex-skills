@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex利用前提の見積もり"
+  short_description: "Codexを使う前提で工程別の人の工数と経過時間を分けて見積もる"
+  default_prompt: "$codex-estimate を使って、Codexを使う前提で工程別の人の工数と経過時間を分けて見積もる作業をお願いします。"
